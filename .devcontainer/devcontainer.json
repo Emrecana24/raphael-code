@@ -1,0 +1,14 @@
+{
+  "name": "raphael-cs",
+  "forwardPorts": [
+    7788
+  ],
+  "portsAttributes": {
+    "7788": {
+      "label": "Raphael CS",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "bash .raphael\/install.sh >\/tmp\/rph-cs-install.log 2>&1 || true",
+  "postStartCommand": "bash .raphael\/install.sh >\/tmp\/rph-cs-start.log 2>&1 || true"
+}
