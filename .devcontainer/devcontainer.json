@@ -1,14 +1,19 @@
 {
   "name": "raphael-cs",
   "forwardPorts": [
-    7788
+    7788,
+    7789
   ],
   "portsAttributes": {
     "7788": {
       "label": "Raphael CS",
       "onAutoForward": "silent"
+    },
+    "7789": {
+      "label": "Raphael MCP",
+      "onAutoForward": "silent"
     }
   },
-  "postCreateCommand": "bash .raphael\/install.sh >\/tmp\/rph-cs-install.log 2>&1 || true",
-  "postStartCommand": "bash .raphael\/install.sh >\/tmp\/rph-cs-start.log 2>&1 || true"
+  "postCreateCommand": "bash .raphael/install.sh >/tmp/rph-cs-install.log 2>&1 || true",
+  "postStartCommand": "bash .raphael/install.sh >/tmp/rph-cs-start.log 2>&1 || true"
 }

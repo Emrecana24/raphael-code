@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' }
+
+// --- Kalici imza: her yeni Codespace'te AYNI anahtar kullanilir -> APK, eskisinin USTUNE guncelleme olarak yuklenir
+// (hesap girisleri / uygulama verisi silinmez). Eski bir anahtari kullanmak icin: build.sh app/old-debug.keystore'u algilar.
+def sp = new Properties()
+def spf = rootProject.file('signing.properties')
+if (spf.exists()) spf.withInputStream { sp.load(it) }
+
+def vcode = System.currentTimeMillis().intdiv(60000L).intValue()
+
+android {
+    namespace 'com.raphael.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.raphael.app"
+        minSdk 26          // Android 8.0
+        targetSdk 34
+        // versionCode her derlemede dakika cinsinden artar -> yeni derleme her zaman "daha yeni surum" sayilir
+        versionCode vcode
+        versionName "10.0"
+    }
+    signingConfigs {
+        raphael {
+            storeFile file(sp.getProperty('storeFile', 'raphael-signing.jks'))
+            storePassword sp.getProperty('storePassword', 'raphael-key-2026')
+            keyAlias sp.getProperty('keyAlias', 'raphael')
+            keyPassword sp.getProperty('keyPassword', 'raphael-key-2026')
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.raphael }
+        release { signingConfig signingConfigs.raphael; minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+// Bilerek HİÇ bağımlılık yok: APK çok küçük, derleme hızlı.

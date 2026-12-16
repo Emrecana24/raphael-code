@@ -48,4 +48,14 @@ if gid and pat:
     gf = os.path.join(B, "gist.json")
     with open(gf, "w", encoding="utf-8") as f: f.write(json.dumps({"gist_id": gid, "pat": pat, "cs": cs}))
     os.chmod(gf, 0o600)
+M = os.path.expanduser("~/.raphael-mcp")
+os.makedirs(M, exist_ok=True)
+mtok = hashlib.sha256((seed + ":mcp:" + cs).encode("utf-8")).hexdigest()[:32]
+mkf = os.path.join(M, "mcp.key")
+mold = ""
+try: mold = open(mkf, encoding="utf-8").read().strip()
+except Exception: pass
+if mold != mtok:
+    with open(mkf, "w", encoding="utf-8") as f: f.write(mtok)
+    os.chmod(mkf, 0o600)
 print("CHANGED" if changed else "OK")
